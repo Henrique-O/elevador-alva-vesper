@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Elevador Alva–Vésper</title>
+<meta name="claude:search" content="Site imersivo em português: um elevador desce 8.000 metros, de uma cidade que flutua nas nuvens até uma cidade art déco no fundo do mar. Quem visita rola a página para descer, passa por andares narrados por um ascensorista e faz uma escolha no final. Cenário 3D, retrofuturista, no clima da trilogia BioShock.">
+<meta name="description" content="Queira descer: 8.000 metros entre a cidade que flutua e a cidade que a sustenta.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16507f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2b4a'/%3E%3Cpath d='M16 4 26 14.5H6zM16 28 6 17.5h20z' fill='%23f3cf8a'/%3E%3C/svg%3E">
+</head>
+<body data-zona="ceu" class="esperando">
+<canvas id="mundo" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="marca" href="#alva"><svg viewBox="0 0 20 28" aria-hidden="true"><path d="M10 0 20 12.6H0z"/><path d="M10 28 0 15.4h20z"/></svg><span>Elevador<br>Alva–Vésper</span></a>
+  <nav class="mostrador" aria-label="Andares">
+    <svg viewBox="0 0 300 156" aria-hidden="true" id="arco"></svg>
+    <ol id="andares"></ol>
+    <output id="altitude" aria-live="off">+4.200 m</output>
+  </nav>
+  <button id="som" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5h3.6L12 5v14l-5.4-4.5H3z"/><path class="onda" d="M15.2 9a4.4 4.4 0 0 1 0 6M17.8 6.6a8 8 0 0 1 0 10.8"/><path class="mudo" d="m15.6 9.6 5 5m0-5-5 5"/></svg><span>Ligar som</span></button>
+</header>
+
+<main tabindex="-1">
+  <section id="alva" data-parada data-foco="0">
+    <div class="texto">
+      <div class="ida">
+        <h1><span class="oculto">Alva, </span>A cidade<br>sem peso</h1>
+        <p>Alva flutua a 4.200 metros desde 1911. Aqui em cima o ar é fino demais para dívida, doença ou remorso.</p>
+        <a class="descer" href="#porao">Queira descer <svg viewBox="0 0 20 13" aria-hidden="true"><path d="M10 13 0 0h20z"/></svg></a>
+      </div>
+      <div class="volta" hidden tabindex="-1">
+        <h2>De volta<br>a Alva</h2>
+        <p>Alguém desceu no seu lugar. Vocês se cruzaram no meio do caminho.</p>
+        <p class="voz">Queira não pensar nisso.</p>
+        <button type="button" class="descer" data-refazer>Descer outra vez <svg viewBox="0 0 20 13" aria-hidden="true"><path d="M10 13 0 0h20z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="porao">
+    <div class="texto">
+      <h2>Toda cidade<br>tem um porão.</h2>
+      <p>O de Alva fica oito mil metros abaixo.</p>
+    </div>
+  </section>
+
+  <section id="nuvens" data-parada data-foco=".24" class="meio">
+    <div class="passo"><div class="texto"><h2>O peso<br>não some.</h2></div></div>
+    <div class="passo"><div class="texto"><h2>Ele desce.</h2></div></div>
+  </section>
+
+  <section id="contrapeso">
+    <div class="texto">
+      <h2>Queira<br>não acenar.</h2>
+      <p>É só o contrapeso. Todo elevador tem um.</p>
+    </div>
+  </section>
+
+  <section id="terreo" data-parada>
+    <div class="texto">
+      <h2>Térreo</h2>
+      <p class="voz">Guarda-chuvas, perfumaria, despedidas.</p>
+      <p>Última parada com luz do dia. Daqui para baixo, queira manter as mãos dentro da cabine.</p>
+    </div>
+  </section>
+
+  <div id="travessia"></div>
+
+  <section id="s1" data-parada>
+    <div class="texto">
+      <h2>1º subsolo</h2>
+      <p class="voz">Pianos, gaiolas, lustres.</p>
+      <p>Tristeza pesa. Em 1913, Alva mandou descer tudo o que tocava em tom menor.</p>
+    </div>
+  </section>
+
+  <section id="s2" data-parada class="direita">
+    <div class="texto">
+      <h2>2º subsolo</h2>
+      <p class="voz">Livros, jornais, relógios.</p>
+      <p>Opinião pesa. Em 1922 desceram os jornais. Na semana seguinte, quem escrevia neles.</p>
+    </div>
+  </section>
+
+  <section id="s3" data-parada>
+    <div class="texto">
+      <h2>3º subsolo</h2>
+      <p class="voz">Cama, mesa e banho.</p>
+      <p>Velhice pesa. Em 1934 desceram as camas. Esqueceram de avisar quem estava deitado.</p>
+    </div>
+  </section>
+
+  <section id="s4" data-parada class="meio">
+    <div class="texto">
+      <h2>Este andar não consta<br>no diretório.</h2>
+      <p class="voz">Queira ignorar as batidas no casco.</p>
+    </div>
+  </section>
+
+  <section id="vesper" data-parada data-foco=".54">
+    <div class="texto">
+      <h2><span class="oculto">Vésper. </span>Fim da linha.</h2>
+      <p>Você está 3.800 metros abaixo do mar. Queira desembarcar com cuidado: tem gente morando aqui.</p>
+    </div>
+  </section>
+
+  <section id="baixa">
+    <div class="texto">
+      <h2>Com tudo o que Alva <br class="lg">jogou fora, eles <br class="lg">fizeram uma cidade.</h2>
+      <table>
+        <caption>Manifesto de carga, 1913 a 1951</caption>
+        <thead class="oculto"><tr><th scope="col">Ano</th><th scope="col">Desceu</th><th scope="col">Virou</th></tr></thead>
+        <tbody>
+          <tr><td>1913</td><td>212 pianos desafinados</td><td style="--n:#ff7fa3">Piano Bar</td></tr>
+          <tr><td>1919</td><td>340 relógios atrasados</td><td style="--n:#7dffc4">Relojoaria</td></tr>
+          <tr><td>1922</td><td>Um jornal, com a redação dentro</td><td style="--n:#ffe9c8">O Diário</td></tr>
+          <tr><td>1926</td><td>9 toneladas de livros</td><td style="--n:#7aeeff">Livraria</td></tr>
+          <tr><td>1934</td><td>7 camas ocupadas</td><td style="--n:#7aeeff">Maternidade</td></tr>
+          <tr><td>1938</td><td>Uma greve</td><td style="--n:#ffc06e">Oficina</td></tr>
+          <tr><td>1951</td><td>Todos os tristes</td><td style="--n:#cda6ff">Baile</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="fim">
+    <div class="texto">
+      <div class="escolha">
+        <h2>Enquanto <br class="lg">você descia, <br class="lg">alguém subia.</h2>
+        <p>Todo elevador tem um contrapeso. Você passou por ele no meio do caminho e não acenou.</p>
+        <p>Para voltar a Alva, alguém precisa descer no seu lugar. Desta vez ninguém vai pedir com educação.</p>
+        <div class="botoeira">
+          <button type="button" id="subir"><i aria-hidden="true"><svg viewBox="0 0 20 13"><path d="M10 0 20 13H0z"/></svg></i><span><b>Subir</b> Alguém desce no seu lugar.</span></button>
+          <button type="button" id="ficar"><i aria-hidden="true"><svg viewBox="0 0 20 20"><path d="m10 0 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg></i><span><b>Ficar</b> Quem subiu continua lá em cima.</span></button>
+        </div>
+      </div>
+      <div class="ficou" hidden tabindex="-1">
+        <h2>Você ficou.</h2>
+        <p>Lá em cima são seis da tarde. Quem subiu no seu lugar nunca tinha visto o céu, e está olhando para a primeira estrela que aparece.</p>
+        <p class="voz">O nome dela é Vésper.</p>
+        <button type="button" class="descer" data-refazer>Refazer a viagem <svg viewBox="0 0 20 13" aria-hidden="true"><path d="M10 0 20 13H0z"/></svg></button>
+      </div>
+      <footer>Projeto de fã, no clima da trilogia BioShock. Cidades, história, desenhos e música são originais, sem ligação com a 2K ou a Irrational Games.</footer>
+    </div>
+  </section>
+</main>
+
+<canvas id="porta" aria-hidden="true"></canvas>
+<div id="entrada" role="dialog" aria-label="Entrada do elevador">
+  <svg viewBox="0 0 40 56" aria-hidden="true"><path d="M20 0 40 25.2H0z"/><path d="M20 56 0 30.8h40z"/></svg>
+  <p class="nome">Elevador<br>Alva–Vésper</p>
+  <p class="voz" id="aviso">Queira aguardar. A cabine está subindo.</p>
+  <div class="acoes"><button type="button" id="entrar" disabled>Abrir a porta</button><button type="button" id="mudo" disabled>Entrar sem som</button></div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

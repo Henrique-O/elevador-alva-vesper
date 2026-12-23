@@ -1,0 +1,21 @@
+{
+  "name": "elevador-alva-vesper",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Uma descida de 8.000 metros entre uma cidade no céu e uma cidade no fundo do mar.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/science-gothic": "^5.3.1",
+    "@fontsource/sorts-mill-goudy": "^5.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
