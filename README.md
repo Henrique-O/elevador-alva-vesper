@@ -1,12 +1,14 @@
 # Elevador Alva–Vésper
 
+**[Entrar no elevador](https://henrique-o.github.io/elevador-alva-vesper/)**, de preferência com som.
+
 Um site que é uma descida. Você entra num elevador a 4.200 metros de altura, em Alva, uma cidade que flutua, e rola a página até Vésper, uma cidade acesa a 3.800 metros de profundidade. No caminho a luz some, a água fecha e as letras vão ficando mais estreitas e pesadas. No fim há uma escolha.
 
 É um projeto de fã, no clima da trilogia BioShock. O mundo é original: cidades, nomes, história, desenhos e música foram feitos para este site e não usam nada dos jogos.
 
 ## Abrir
 
-O jeito mais rápido é baixar o `dist/index.html` e dar dois cliques. É um arquivo só, com tudo dentro, e funciona sem internet.
+O jeito mais rápido é o [link acima](https://henrique-o.github.io/elevador-alva-vesper/). Para ter o site no computador, baixe o `dist/index.html` e dê dois cliques. É um arquivo só, com tudo dentro, e funciona sem internet.
 
 Para mexer no código (Node 20.19 ou mais novo):
 
@@ -16,7 +18,7 @@ npm run dev      # http://localhost:5190
 npm run build    # gera dist/index.html de novo
 ```
 
-Para colocar no ar, suba `dist/index.html` em qualquer hospedagem de site estático.
+Cada envio para a `main` atualiza o site no ar (`.github/workflows/pages.yml`). Em outra hospedagem, basta subir o `dist/index.html`.
 
 ## Onde fica cada coisa
 
